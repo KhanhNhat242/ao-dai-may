@@ -400,3 +400,9 @@ export const catalog: Dress[] = [
     availableSizes: range('S', '5XL'),
   },
 ]
+
+/**
+ * Moodboard đầu tab "Tất cả" (REQUIREMENTS 7.5 — v1.7), đúng thứ tự ô a–j trong .moodboard (globals.css).
+ * Ô c đứng dưới chú thích "Cách tân", e dưới "Cổ phục", a trên "Truyền thống", j cạnh "Cưới hỏi".
+ */
+export const CATALOG_SHOWCASE = ['TT02', 'CT03', 'AD217', 'NAM04', 'CP01', 'BS05', 'TT03', 'CH03', 'NAM02', 'CH02'] as const

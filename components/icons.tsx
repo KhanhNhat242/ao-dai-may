@@ -52,6 +52,24 @@ export const ArrowRightIcon = (p: IconProps) => (
   </svg>
 )
 
+export const ArrowUpRightIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M7 17 17 7M8 7h9v9" />
+  </svg>
+)
+
+export const PauseIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M9 6v12M15 6v12" />
+  </svg>
+)
+
+export const PlayIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M8 5.5v13l10-6.5-10-6.5Z" />
+  </svg>
+)
+
 export const ArrowDownIcon = (p: IconProps) => (
   <svg {...base} {...p}>
     <path d="M12 5v14M6 13l6 6 6-6" />

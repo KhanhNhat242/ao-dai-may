@@ -15,7 +15,7 @@ export function CatalogSection() {
         <SectionHeading
           id="catalog-title"
           title="Bộ sưu tập áo dài cho thuê"
-          description="Mỗi mẫu ghi rõ mã và size còn. Ưng mẫu nào, bấm đặt lịch để thử tại tiệm."
+          description=""
         />
         <CatalogBrowser />
       </div>

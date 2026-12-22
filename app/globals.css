@@ -154,6 +154,33 @@ h4 {
   display: none;
 }
 
+/* Combo cưới kiểu banner ưu đãi (REQUIREMENTS 7.3 — v1.6).
+   Mobile: 2 ảnh cạnh nhau, chữ và hộp giá bên dưới. Desktop: ảnh trái | chữ giữa | ảnh tràn mép phải.
+   floor = "sàn" đỏ son phía sau hàng hộp giá. */
+.combo-banner {
+  display: grid;
+  column-gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: 'left right' 'head head' 'deal deal';
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+.combo-banner > .cb-left { grid-area: left; }
+.combo-banner > .cb-right { grid-area: right; }
+.combo-banner > .cb-head { grid-area: head; }
+.combo-banner > .cb-deal { grid-area: deal; }
+.combo-banner > .cb-floor { grid-column: 1 / -1; grid-row: 3; }
+
+@media (width >= 64rem) {
+  .combo-banner {
+    column-gap: clamp(1.5rem, 3vw, 4rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'left head right' 'left deal right';
+    padding-right: 0;
+  }
+  .combo-banner > .cb-floor { grid-row: 2; }
+}
+
 /* Glassmorphism utility */
 .glass-panel {
   background: rgba(255, 253, 249, 0.85);
@@ -229,6 +256,44 @@ h4 {
   transition-delay: var(--reveal-delay, 0ms);
 }
 
+/* Hero (REQUIREMENTS 7.3 — v1.12): ảnh toàn thân dịch nhẹ theo con trỏ, khung bên ngoài đứng yên.
+   --hero-px / --hero-py (-1..1) do HeroPointerParallax ghi; phóng 1.06 để mép ảnh không lộ khi dịch. */
+.hero-follow {
+  transform: translate3d(calc(var(--hero-px, 0) * -14px), calc(var(--hero-py, 0) * -10px), 0) scale(1.06);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Ảnh nhỏ nổi bồng bềnh như trên mặt nước: nhấp nhô + nghiêng rất nhẹ, 2 ảnh lệch nhịp */
+@keyframes float-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  25% {
+    transform: translate3d(2px, -7px, 0) rotate(0.6deg);
+  }
+
+  50% {
+    transform: translate3d(0, -11px, 0) rotate(0deg);
+  }
+
+  75% {
+    transform: translate3d(-2px, -5px, 0) rotate(-0.6deg);
+  }
+}
+
+.float-bob {
+  animation: float-bob 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.float-bob--late {
+  animation-duration: 8.5s;
+  animation-delay: -3s;
+}
+
 /* Ảnh lớn trong popup bộ sưu tập hiện dần khi chuyển ảnh */
 @keyframes lightbox-fade {
   from {
@@ -267,8 +332,14 @@ h4 {
     transition: none;
   }
 
-  .lightbox-fade {
+  .lightbox-fade,
+  .float-bob {
     animation: none;
+  }
+
+  .hero-follow {
+    transform: none;
+    transition: none;
   }
 
   .press:active {

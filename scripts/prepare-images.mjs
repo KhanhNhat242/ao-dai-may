@@ -101,12 +101,16 @@ const JOBS = [
   { src: 4, out: 'tet/tet-nam-do.webp' },
 
   // Ảnh khách mặc thật
-  { src: 124, out: 'khach/khach-01.webp' },
+  // Cắt bỏ phần trên có bảng tên thật + ngày cưới của cô dâu chú rể
+  { src: 124, out: 'khach/khach-01.webp', crop: [0, 0.373, 1, 0.627] },
   { src: 13, out: 'khach/khach-02.webp' },
   { src: 162, out: 'khach/khach-03.webp' },
   { src: 128, out: 'khach/khach-04.webp' },
   { src: 166, out: 'khach/khach-05.webp' },
   { src: 144, out: 'khach/khach-08.webp' },
+  { src: 126, out: 'khach/khach-06.webp' },
+  { src: 163, out: 'khach/khach-07.webp' },
+  { src: 20, out: 'khach/khach-09.webp' },
 
   // Logo
   { src: 'main-logo', out: 'brand/logo-may.webp', maxEdge: 480 },

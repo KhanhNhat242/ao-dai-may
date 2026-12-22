@@ -57,7 +57,7 @@ export type Dress = {
 
 ## R4. Form "Đặt lịch thử đồ"
 
-- Đúng **4 trường**: Họ tên, SĐT, Ngày thuê, Mã mẫu. Muốn thêm trường (ghi chú, size…) → cập nhật REQUIREMENTS trước.
+- Đúng **4 trường**: Họ tên, SĐT, Ngày thuê, Mã mẫu, cộng **ô đồng ý liên hệ bắt buộc** (REQUIREMENTS F2 — v1.13; tên tiệm lấy từ `siteConfig.name`). Muốn thêm trường (ghi chú, size…) → cập nhật REQUIREMENTS trước.
 - Validate: họ tên bắt buộc; SĐT Việt Nam 10 số bắt đầu bằng `0` (cho phép nhập `+84`); ngày thuê **không ở quá khứ**; mã mẫu chọn từ danh sách (mã trong catalog + "Combo cưới hỏi 2 triệu" + "Ưu đãi thuê Tết 7 ngày" + "Chưa chọn – nhờ tư vấn", xem REQUIREMENTS A12).
 - Đi từ catalog / khối Combo / khối Tết sang form → mã được **điền sẵn** (gọi `requestBooking(code)` trong `lib/booking-bus.ts`, form tự cuộn tới và điền).
 - Chưa có backend (Q3): sau khi gửi thành công hiển thị xác nhận + nút **Gọi** và **Nhắn Zalo**. Khi chốt nơi nhận dữ liệu thì làm bằng Server Action (đọc `node_modules/next/dist/docs/01-app/02-guides/forms.md`), validate lại ở server.
@@ -87,14 +87,15 @@ export type Dress = {
 - Đỏ son / vàng chỉ là "chút" điểm xuyết trong khối Ưu đãi Tết & Combo cưới; không dùng làm màu chủ đạo toàn site.
 - Khoảng cách section dùng đúng bảng ở REQUIREMENTS 7.3; không tự đặt padding khác khi chưa cập nhật bảng.
 - **Không để 1 chữ rớt một mình xuống dòng cuối** (mọi đoạn text, mọi màn hình): mọi chuỗi hiển thị nhiều chữ đi qua helper `noOrphan()` trong `lib/typography.ts` (nối 2 chữ cuối bằng khoảng trắng không ngắt), và CSS toàn cục đã đặt `text-wrap: pretty` cho đoạn văn, `text-wrap: balance` cho tiêu đề — không được xoá.
-- **Style theo section** đã chốt ở REQUIREMENTS 7.5 (Soft UI Evolution cho thành phần, Editorial chỉ ở Hero + F5, Bento cho Combo, Inclusive làm nền). Không thêm Aurora/Clay/Neumorphism/3D, không đếm ngược hay "sắp hết mẫu". Tuân thủ bảng **"Tránh dấu hiệu AI slop"** ở 7.5: không eyebrow trên tiêu đề, không lặp thẻ số liệu, không hoạ tiết bay/xoay, không kính mờ, không em-dash trong câu hiển thị.
+- **Style theo section** đã chốt ở REQUIREMENTS 7.5 (Soft UI Evolution cho thành phần, Editorial chỉ ở Hero + F5, Combo cưới kiểu banner ưu đãi (v1.6), Inclusive làm nền). Không thêm Aurora/Clay/Neumorphism/3D, không đếm ngược hay "sắp hết mẫu". Tuân thủ bảng **"Tránh dấu hiệu AI slop"** ở 7.5: không eyebrow trên tiêu đề, không lặp thẻ số liệu, không hoạ tiết bay/xoay, không kính mờ, không em-dash trong câu hiển thị.
 - **Tương phản** theo REQUIREMENTS 7.6: vàng không làm chữ/icon; chữ trên vàng là `ink`, trên son là trắng; `cloud` chỉ trang trí; chip chưa chọn và ô input viền `muted/70`; sao đánh giá màu `primary` hoặc trắng.
 - **Thông tin không chỉ truyền bằng màu:** size còn phải có dòng chữ (`formatSizes()` trong `data/catalog.ts`); lỗi form có chữ + icon.
 - Bóng/bo góc/nhấn dùng tiện ích chung trong `globals.css`: `shadow-soft-sm`, `shadow-soft`, class `.press` (co 0.97 khi nhấn, 100ms). Chữ nội dung ≥ 16px, nhãn phụ ≥ 12px.
 - **Không có khoảng trống thừa trên màn hình lớn:** nền section luôn phủ full chiều ngang; nội dung dùng class `.container-site` (giãn theo màn hình tới 1680px); ảnh dùng `fill` + `object-cover` để lấp đầy khung, không để khung rỗng.
 - Đảm bảo tương phản chữ/nền đạt WCAG AA (≥ 4.5:1 cho chữ thường). Chữ trên nền pastel dùng `--color-ink`, không dùng chữ trắng.
 - **Font phải có subset `vietnamese`** (`next/font/google`, `subsets: ['latin', 'vietnamese']`). Kiểm tra hiển thị đúng các chữ: "Việt phục, Cổ phục, Cưới hỏi, Ưu đãi, Đặt lịch". Xoá `font-family: Arial...` trong `body` khi đã gắn font chính.
-- Animation: dùng các tiện ích có sẵn trong `globals.css` (`data-reveal`, `.reveal-zoom`, `.lightbox-fade`). Không thêm thư viện animation mới nếu chưa hỏi. Luôn tôn trọng `prefers-reduced-motion` (đã có sẵn, không được xoá).
+- Animation: dùng các tiện ích có sẵn trong `globals.css` (`data-reveal`, `.reveal-zoom`, `.lightbox-fade`). Thư viện animation duy nhất được phép: **`motion`** (`motion/react`), hiện chỉ dùng trong `components/ui/card-hand-gallery.tsx` (catalog tab nhóm). Không thêm thư viện animation khác nếu chưa hỏi. Luôn tôn trọng `prefers-reduced-motion` (đã có sẵn, không được xoá).
+- **Modal / xem ảnh lớn đang mở → khoá cuộn trang** bằng hook `useScrollLock()` trong `lib/use-scroll-lock.ts` (khoá trên `<html>`, không dùng `document.body.style.overflow` vì `html` có `overflow-x: clip`). Modal render qua `createPortal(..., document.body)` để không bị phần tử nào trong section đè lên.
 - CTA chính "Đặt lịch thử đồ" + nút Gọi/Zalo phải **luôn dễ thấy trên điện thoại** (thanh cố định dưới màn hình hoặc nút nổi). Vùng chạm ≥ 44×44px.
 
 ## R6. Kỹ thuật & code
@@ -103,7 +104,7 @@ export type Dress = {
 - Thứ tự layer CSS `theme, base, antd, components, utilities` trong `globals.css` phải giữ nguyên (để Tailwind đè được antd).
 - Ưu tiên **Server Components**. Chỉ đặt `'use client'` ở component lá cần state/sự kiện (bộ lọc catalog, form, lightbox). `app/page.tsx` hiện đang `'use client'` — chuyển thành Server Component khi dựng trang thật.
 - Ảnh dùng `next/image` với `alt` tiếng Việt mô tả mẫu, có `sizes` hợp lý; Next 16: dùng `preload` thay cho `priority` (đã deprecated). Ảnh **gốc** để ở `public/images/library/` (không sửa); ảnh **dùng trên web** sinh bằng `node scripts/prepare-images.mjs` vào `public/images/<nhom>/` (webp, cạnh dài ≤ 1600px, tên không dấu). Thêm/đổi ảnh → sửa danh sách `JOBS` trong script rồi chạy lại, không chép tay. Import tĩnh ảnh để có sẵn width/height và ảnh mờ khi tải.
-- Component đặt trong `components/` (dùng chung) hoặc `app/<route>/_components/` (riêng một trang). Tên file component dạng `PascalCase.tsx`.
+- Component đặt trong `components/` (dùng chung) hoặc `app/<route>/_components/` (riêng một trang). Tên file component dạng `PascalCase.tsx`. Ngoại lệ: component giao diện nguyên khối lấy từ ngoài (kiểu shadcn) đặt ở `components/ui/` với tên `kebab-case.tsx`, dùng `cn()` trong `lib/utils.ts`; khi chép vào phải đổi màu sang token dự án (không dùng token shadcn như `muted-foreground`, `border`, `ring`) và dùng `next/image`. Không chạy `shadcn init` (sẽ ghi đè token trong `globals.css`).
 - Tên biến/hàm/file code bằng **tiếng Anh**; nội dung hiển thị bằng **tiếng Việt có dấu**; comment được viết tiếng Việt.
 - Không để `console.log`, code chết, `any` không cần thiết. TypeScript strict, `npm run lint` sạch.
 

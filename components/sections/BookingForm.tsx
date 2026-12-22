@@ -5,13 +5,15 @@ import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } fr
 import { CATEGORY_LABELS, catalog } from '@/data/catalog'
 import { extraBookingOptions, OFFER_CODES } from '@/data/offers'
 import { BOOKING_EVENT, type BookingRequestDetail } from '@/lib/booking-bus'
-import { siteConfig, trustStats } from '@/lib/site-config'
+import { siteConfig } from '@/lib/site-config'
 import { noOrphan } from '@/lib/typography'
 
-import { AlertIcon, CalendarIcon, ChatIcon, CheckIcon, ChevronDownIcon, PhoneIcon, StarIcon } from '../icons'
+import { AlertIcon, CalendarIcon, ChatIcon, CheckIcon, ChevronDownIcon, PhoneIcon } from '../icons'
 
 type Values = { name: string; phone: string; date: string; code: string }
-type Errors = Partial<Record<keyof Values, string>>
+/** 4 trường dữ liệu (F2) + ô đồng ý liên hệ (REQUIREMENTS F2 — v1.13) */
+type FieldKey = keyof Values | 'consent'
+type Errors = Partial<Record<FieldKey, string>>
 
 const EMPTY: Values = { name: '', phone: '', date: '', code: '' }
 
@@ -27,7 +29,7 @@ function normalizePhone(raw: string) {
   return digits.startsWith('+84') ? `0${digits.slice(3)}` : digits
 }
 
-function validate(v: Values): Errors {
+function validate(v: Values, consent: boolean): Errors {
   const errors: Errors = {}
   if (v.name.trim().length < 2) errors.name = 'Vui lòng nhập họ tên của bạn.'
   if (!v.phone.trim()) errors.phone = 'Vui lòng nhập số điện thoại.'
@@ -35,6 +37,7 @@ function validate(v: Values): Errors {
   if (!v.date) errors.date = 'Vui lòng chọn ngày thuê.'
   else if (v.date < todayISO()) errors.date = 'Ngày thuê không được ở quá khứ.'
   if (!v.code) errors.code = 'Vui lòng chọn mã mẫu, hoặc chọn "Chưa chọn – nhờ tư vấn".'
+  if (!consent) errors.consent = `Vui lòng đánh dấu đồng ý để ${siteConfig.name} liên hệ xác nhận lịch.`
   return errors
 }
 
@@ -97,8 +100,15 @@ function Field({
 
 export function BookingForm() {
   const uid = useId()
-  const ids = { name: `${uid}-name`, phone: `${uid}-phone`, date: `${uid}-date`, code: `${uid}-code` }
+  const ids: Record<FieldKey, string> = {
+    name: `${uid}-name`,
+    phone: `${uid}-phone`,
+    date: `${uid}-date`,
+    code: `${uid}-code`,
+    consent: `${uid}-consent`,
+  }
   const [values, setValues] = useState<Values>(EMPTY)
+  const [consent, setConsent] = useState(false)
   const [errors, setErrors] = useState<Errors>({})
   const [submitted, setSubmitted] = useState<Values | null>(null)
   const [flash, setFlash] = useState(false)
@@ -137,17 +147,17 @@ export function BookingForm() {
 
   // Kiểm tra từng ô khi rời ô (chỉ báo khi đã nhập mà chưa đúng, không làm phiền ô trống)
   const check = (key: keyof Values) => () => {
-    const found = validate(values)[key]
+    const found = validate(values, consent)[key]
     if (values[key] && found) setErrors((er) => ({ ...er, [key]: found }))
   }
-  const isValid = (key: keyof Values) => !!values[key] && !validate(values)[key]
+  const isValid = (key: keyof Values) => !!values[key] && !validate(values, consent)[key]
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault()
-    const found = validate(values)
+    const found = validate(values, consent)
     setErrors(found)
     if (Object.keys(found).length) {
-      const first = (Object.keys(found) as (keyof Values)[])[0]
+      const first = (Object.keys(found) as FieldKey[])[0]
       document.getElementById(ids[first])?.focus()
       return
     }
@@ -198,6 +208,7 @@ export function BookingForm() {
           onClick={() => {
             setSubmitted(null)
             setValues(EMPTY)
+            setConsent(false)
             setErrors({})
             setPrefilled(null)
           }}
@@ -318,22 +329,51 @@ export function BookingForm() {
         </Field>
       </div>
 
-      {/* Conversion: tín hiệu uy tín ngay cạnh nút gửi */}
-      <p className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[0.86rem] text-muted">
-        <span className="inline-flex items-center gap-1 font-semibold text-ink">
-          <StarIcon aria-hidden className="size-4 text-primary" />
-          {trustStats.googleRating}
-          <span className="sr-only">trên 5 sao</span>
-        </span>
-        <span>{trustStats.googleReviews} đánh giá Google</span>
-        <span aria-hidden>·</span>
-        <span>
-          {trustStats.facebookRecommend} đề xuất trên Facebook
-        </span>
-      </p>
+      {/* Đồng ý liên hệ: bắt buộc, không đánh dấu sẵn. Cả dòng là vùng bấm (≥ 44px) */}
+      <div className="mt-5">
+        <label htmlFor={ids.consent} className="flex min-h-11 cursor-pointer items-start gap-3 py-1">
+          <span className="relative mt-0.5 grid size-6 shrink-0 place-items-center">
+            <input
+              id={ids.consent}
+              name="consent"
+              type="checkbox"
+              checked={consent}
+              onChange={(e) => {
+                setConsent(e.target.checked)
+                if (e.target.checked) setErrors((er) => ({ ...er, consent: undefined }))
+              }}
+              aria-invalid={!!errors.consent}
+              aria-describedby={errors.consent ? `${ids.consent}-error` : undefined}
+              className={`peer size-6 cursor-pointer appearance-none rounded-md border bg-white transition-colors checked:border-primary checked:bg-primary focus-visible:ring-4 focus-visible:ring-cloud-50 ${
+                errors.consent ? 'border-danger' : 'border-muted/70'
+              }`}
+            />
+            <CheckIcon
+              aria-hidden
+              className="pointer-events-none absolute size-4 text-white opacity-0 transition-opacity peer-checked:opacity-100"
+            />
+          </span>
+          <span className="text-[1rem] leading-snug text-ink">
+            {noOrphan(`Tôi đồng ý để ${siteConfig.name} liên hệ xác nhận lịch; thông tin được bảo mật.`)}
+            <span aria-hidden className="text-danger"> *</span>
+            <span className="sr-only">(bắt buộc)</span>
+          </span>
+        </label>
+        {errors.consent ? (
+          <p
+            id={`${ids.consent}-error`}
+            role="alert"
+            className="mt-1.5 flex items-start gap-1.5 text-[0.86rem] font-medium text-danger"
+          >
+            <AlertIcon className="mt-0.5 size-4 shrink-0" />
+            <span>{noOrphan(errors.consent)}</span>
+          </p>
+        ) : null}
+      </div>
+
       <button
         type="submit"
-        className="press mt-3 inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-primary text-[1rem] font-semibold text-white transition-colors hover:bg-primary-dark"
+        className="press mt-5 inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-primary text-[1rem] font-semibold text-white transition-colors hover:bg-primary-dark"
       >
         <CalendarIcon className="size-5" />
         Gửi lịch hẹn thử đồ

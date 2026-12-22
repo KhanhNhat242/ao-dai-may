@@ -6,6 +6,7 @@ import { BookingSection } from '@/components/sections/BookingSection'
 import { CatalogSection } from '@/components/sections/CatalogSection'
 import { ComboSection } from '@/components/sections/ComboSection'
 import { CustomersSection } from '@/components/sections/CustomersSection'
+import { FeedbackSection } from '@/components/sections/FeedbackSection'
 import { HeroSection } from '@/components/sections/HeroSection'
 import { MapSection } from '@/components/sections/MapSection'
 import { TetSection } from '@/components/sections/TetSection'
@@ -41,6 +42,7 @@ export default function Home() {
         <ComboSection />
         <TetSection />
         <CustomersSection />
+        <FeedbackSection />
         <BookingSection />
         <MapSection />
       </main>

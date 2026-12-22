@@ -1,106 +1,142 @@
 import Image from 'next/image'
 
-import comboGroup from '@/public/images/combo/combo-be-qua.webp'
-import comboCouple from '@/public/images/cuoi-hoi/ch02-1.webp'
+import brideClose from '@/public/images/cuoi-hoi/ch01-1.webp'
+import brideSeated from '@/public/images/cuoi-hoi/ch01-2.webp'
 import { weddingCombo } from '@/data/offers'
-import { revealDelay, sectionPadding } from '@/lib/reveal'
+import { revealDelay } from '@/lib/reveal'
 import { siteConfig } from '@/lib/site-config'
 import { noOrphan } from '@/lib/typography'
 
 import { BookingButton } from '../BookingButton'
 import { CloudEdge } from '../Decor'
 import { CalendarIcon, GiftIcon, PhoneIcon } from '../icons'
-import { SectionHeading } from '../SectionHeading'
 
-const [bride, ...others] = weddingCombo.items
-
+/**
+ * Combo cưới hỏi kiểu banner ưu đãi (REQUIREMENTS 7.3 — v1.6):
+ * ảnh toàn thân bên trái | tiêu đề, giá lớn, hộp thành phần combo | ảnh cận cảnh tràn mép phải.
+ * Nửa dưới là "sàn" đỏ son (chỉ dùng trong khối Combo/Tết).
+ */
 export function ComboSection() {
   return (
     <section
       id="combo-cuoi"
       aria-labelledby="combo-title"
-      className="section-y relative bg-cream-warm"
-      style={sectionPadding(60, 96)}
+      className="relative scroll-mt-(--header-h) overflow-x-clip bg-cream-warm pt-[clamp(3.75rem,2.5rem+4vw,5rem)] lg:pt-0"
     >
       <CloudEdge className="text-cream-warm" />
-      <div className="container-site grid items-center gap-14 lg:grid-cols-12 lg:gap-[clamp(3rem,5vw,6rem)]">
-        {/* Hình ảnh */}
-        <div className="relative pb-8 sm:pb-10 lg:col-span-6 lg:pb-0 xl:col-span-7">
-          <div data-reveal="left" className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem]">
+
+      <div className="combo-banner">
+        {/* Sàn đỏ son: phủ full chiều ngang, bắt đầu ngang nửa trên hộp giá */}
+        <div aria-hidden className="cb-floor relative mt-[5.25rem] sm:mt-[5.5rem]">
+          <div className="absolute inset-y-0 -inset-x-[50vw] border-t-[3px] border-son-dark bg-son" />
+        </div>
+
+        {/* Ảnh toàn thân: mobile ô 3:4, desktop đứng trên sàn */}
+        <div data-reveal="left" className="cb-left relative z-10 lg:min-h-[40rem]">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-[1.1rem] shadow-soft lg:absolute lg:bottom-[clamp(2.5rem,4vw,4.5rem)] lg:left-1/2 lg:aspect-[2/3] lg:h-[82%] lg:max-w-[86%] lg:-translate-x-1/2 lg:rounded-[1.4rem]">
             <Image
-              src={comboGroup}
-              alt="Cô dâu áo dài đỏ cùng nhóm bê quả áo dài hồng trước phông cưới"
+              src={brideSeated}
+              alt="Cô dâu mặc áo cưới Việt phục đỏ ngồi cầm quạt"
               fill
               placeholder="blur"
-              sizes="(min-width: 1280px) 52vw, (min-width: 1024px) 46vw, 92vw"
-              className="reveal-zoom object-cover"
-            />
-          </div>
-          <div
-            data-reveal="up"
-            style={revealDelay(200)}
-            className="absolute right-3 bottom-0 aspect-[3/4] w-[34%] overflow-hidden rounded-[1.1rem] ring-[6px] ring-cream-warm sm:right-6 sm:ring-8 lg:-right-6 lg:-bottom-10"
-          >
-            <Image
-              src={comboCouple}
-              alt="Cặp dâu rể mặc áo dài hồng phấn trong lễ gia tiên"
-              fill
-              placeholder="blur"
-              sizes="(min-width: 1024px) 16vw, 32vw"
+              sizes="(min-width: 1024px) 24vw, 46vw"
               className="object-cover object-top"
             />
           </div>
         </div>
 
-        {/* Nội dung */}
-        <div className="relative lg:col-span-6 xl:col-span-5">
-          <SectionHeading id="combo-title" align="left" tone="son" title="Trọn bộ áo dài cưới hỏi" accent="chỉ 2 triệu" />
+        {/* Ảnh cận cảnh: desktop phủ hết chiều cao, tràn mép phải */}
+        <div data-reveal="up" style={revealDelay(120)} className="cb-right relative z-10">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-[1.1rem] lg:absolute lg:inset-0 lg:aspect-auto lg:rounded-none">
+            <Image
+              src={brideClose}
+              alt="Cận cảnh cô dâu mặc áo cưới Việt phục đỏ trước cửa gỗ chạm"
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1024px) 30vw, 46vw"
+              className="object-cover object-[50%_18%]"
+            />
+          </div>
+        </div>
 
-          {/* Bento: thành phần combo — ô dâu rể lớn nhất; không chia tỉ lệ nam/nữ bê quả (A5) */}
-          <ul aria-label="Combo gồm" className="grid grid-cols-2 gap-3 sm:gap-4">
-            <li data-reveal="up" className="col-span-2 flex items-center gap-5 rounded-[1.25rem] bg-son p-5 text-white sm:p-6">
-              <span className="text-[clamp(3rem,2.4rem+2.6vw,4.2rem)] leading-none font-semibold tracking-[-0.03em] tabular-nums">
-                {bride.qty}
-              </span>
-              <span>
-                <span className="block text-[1.1rem] font-semibold sm:text-[1.2rem]">{noOrphan(bride.text)}</span>
-                <span className="mt-1 block text-[0.9rem] text-white/90">Cô dâu và chú rể</span>
-              </span>
-            </li>
-            {others.map((item, i) => (
-              <li
-                key={item.text}
-                data-reveal="up"
-                style={revealDelay(60 + i * 60)}
-                className="flex flex-col justify-between gap-3 rounded-[1.25rem] border border-son/20 bg-white p-4 sm:p-5"
-              >
-                <span className="text-[clamp(2.2rem,1.8rem+1.4vw,2.9rem)] leading-none font-semibold tracking-[-0.03em] text-son tabular-nums">
-                  {item.qty}
-                </span>
-                <span className="text-[1rem] leading-snug font-medium text-ink">{noOrphan(item.text)}</span>
-              </li>
-            ))}
-            <li
-              data-reveal="up"
-              style={revealDelay(180)}
-              className="col-span-2 flex items-center gap-4 rounded-[1.25rem] bg-gold-50 p-4 sm:p-5"
+        {/* Tiêu đề + giá */}
+        <div className="cb-head relative z-10 pt-10 text-center lg:pt-[clamp(4.5rem,6vw,6.5rem)]">
+          <h2
+            id="combo-title"
+            data-reveal="up"
+            className="font-display text-[clamp(2.3rem,1.5rem+2.8vw,4.2rem)] leading-none font-semibold tracking-[0.04em] text-ink uppercase"
+          >
+            Combo cưới hỏi
+          </h2>
+          <p
+            data-reveal="up"
+            style={revealDelay(60)}
+            className="mt-4 inline-flex rounded-full bg-ink px-5 py-2 text-[0.95rem] font-semibold text-white sm:text-[1rem]"
+          >
+            Dâu rể · Bà sui · Bê&nbsp;quả
+          </p>
+          <p
+            data-reveal="up"
+            style={revealDelay(120)}
+            className="mt-3 flex items-center justify-center gap-[clamp(0.75rem,1.5vw,1.5rem)] text-son"
+          >
+            <span className="flex flex-col text-left text-[clamp(1.25rem,0.9rem+1.2vw,2rem)] leading-[1.05] font-semibold text-ink uppercase">
+              <span>Trọn</span> <span>gói</span>
+            </span>{' '}
+            <span className="font-display text-[clamp(8.5rem,5rem+11vw,15rem)] leading-[0.8] font-semibold">
+              {weddingCombo.price.split(' ')[0]}
+            </span>{' '}
+            <em className="self-start pt-[0.35em] font-display text-[clamp(2.2rem,1.4rem+2.6vw,3.8rem)] leading-none font-medium">
+              {weddingCombo.price.split(' ').slice(1).join(' ')}
+            </em>
+          </p>
+        </div>
+
+        {/* Hộp thành phần combo trên sàn + quà tặng + nút */}
+        <div className="cb-deal relative z-10 pt-4 pb-[clamp(3.75rem,2.5rem+4vw,6rem)] text-center">
+          <div data-reveal="up" className="mx-auto w-full max-w-[34rem]">
+            <p
+              id="combo-items"
+              className="mx-auto w-fit rounded-t-[0.9rem] bg-son-dark px-6 pt-2 pb-1 text-[0.9rem] font-semibold tracking-[0.12em] text-white uppercase"
             >
-              <GiftIcon aria-hidden className="size-6 shrink-0 text-ink" />
-              <span className="text-[1rem] leading-snug font-medium text-ink">{noOrphan(weddingCombo.gift)}</span>
-            </li>
-          </ul>
+              Combo gồm
+            </p>
+            {/* Không chia tỉ lệ nam/nữ bê quả (A5) */}
+            <ul
+              aria-labelledby="combo-items"
+              className="grid grid-cols-3 divide-x divide-white/30 rounded-[1.25rem] bg-son-dark py-5 text-white shadow-soft sm:py-6"
+            >
+              {weddingCombo.items.map((item) => (
+                <li key={item.text} className="px-2 sm:px-4">
+                  <span className="block font-display text-[clamp(2.6rem,2rem+2.2vw,3.6rem)] leading-none font-semibold tabular-nums">
+                    {item.qty}
+                  </span>
+                  <span className="mt-2 block text-[1rem] leading-snug">{noOrphan(item.text)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          <div data-reveal="up" style={revealDelay(120)} className="mt-6 grid gap-3 sm:mt-8 sm:flex sm:flex-wrap">
+          <p
+            data-reveal="up"
+            style={revealDelay(80)}
+            className="mx-auto mt-5 flex max-w-[34rem] items-start justify-center gap-2 text-[1rem] leading-snug text-white"
+          >
+            <GiftIcon aria-hidden className="mt-0.5 size-5 shrink-0" />
+            <span>{noOrphan(weddingCombo.gift)}</span>
+          </p>
+
+          <div data-reveal="up" style={revealDelay(140)} className="mt-6 grid gap-3 sm:flex sm:flex-wrap sm:justify-center">
             <BookingButton
               code={weddingCombo.code}
-              className="press inline-flex h-13 items-center justify-center gap-2 rounded-full bg-son px-7 text-[0.95rem] font-semibold text-white transition-colors hover:bg-son-dark"
+              className="press inline-flex h-13 items-center justify-center gap-2 rounded-full bg-white px-7 text-[0.95rem] font-semibold text-son transition-colors hover:bg-cream-warm"
             >
               <CalendarIcon className="size-[18px]" />
               Đặt lịch tư vấn combo
             </BookingButton>
             <a
               href={siteConfig.phoneHref}
-              className="press inline-flex h-13 items-center justify-center gap-2 rounded-full border border-son/40 bg-white px-7 text-[0.95rem] font-semibold whitespace-nowrap text-son transition-colors hover:border-son"
+              className="press inline-flex h-13 items-center justify-center gap-2 rounded-full border border-white/70 px-7 text-[0.95rem] font-semibold whitespace-nowrap text-white transition-colors hover:border-white hover:bg-white/10"
             >
               <PhoneIcon className="size-[18px]" />
               Gọi {siteConfig.phoneDisplay}

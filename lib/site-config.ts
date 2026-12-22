@@ -14,6 +14,8 @@ export const siteConfig = {
   phoneHref: `tel:${PHONE}`,
   zaloHref: `https://zalo.me/${PHONE}`,
   facebookHref: 'https://www.facebook.com/profile.php?id=61551745543477',
+  // Tab đánh giá / đề xuất của Facebook Page (đọc lời đề xuất gốc)
+  facebookReviewsHref: 'https://www.facebook.com/profile.php?id=61551745543477&sk=reviews',
   mapsHref: `https://www.google.com/maps?cid=${MAPS_CID}`,
   mapsEmbedSrc: `https://maps.google.com/maps?cid=${MAPS_CID}&hl=vi&output=embed`,
   sizeRange: 'S–5XL',
