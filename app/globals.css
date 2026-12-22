@@ -1,0 +1,277 @@
+@layer theme, base, antd, components, utilities;
+
+@import "tailwindcss";
+
+/* Design tokens — chốt ở docs/REQUIREMENTS.md mục 7.3 (rule R5). Không viết mã màu trong component. */
+@theme {
+  --color-cream: #fffcf8;
+  --color-cream-warm: #fbf4ec;
+  --color-mist: #f2f8fb;
+  --color-cloud-50: #dceef5;
+  --color-cloud: #2b7a9e;
+  --color-primary: #246b8b;
+  --color-primary-dark: #1c5670;
+  --color-ink: #232b30;
+  --color-muted: #55636b;
+  --color-son: #b8322a;
+  --color-son-dark: #962820;
+  /* màu báo lỗi form (cùng sắc đỏ son, đạt 6:1 trên nền trắng) */
+  --color-danger: #b8322a;
+  --color-gold-50: #f6e4b8;
+  --color-gold: #d4a34a;
+  --color-line: #efe8dc;
+
+  /* Soft UI Evolution: bóng nhiều lớp, mềm hơn flat, rõ hơn neumorphism */
+  --shadow-soft-sm: 0 1px 2px rgb(35 43 48 / 0.05), 0 6px 16px -8px rgb(36 107 139 / 0.18);
+  --shadow-soft: 0 2px 4px rgb(35 43 48 / 0.04), 0 18px 50px -24px rgb(35 43 48 / 0.28);
+  --shadow-card: 0 2px 4px rgb(36 107 139 / 0.08), 0 10px 30px -18px rgb(36 107 139 / 0.4);
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+}
+
+:root {
+  --header-h: 4rem;
+  /* chiều cao thanh Gọi/Zalo ghim dưới màn hình trên mobile */
+  --mobile-bar-h: 4.5rem;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 4.75rem;
+    --mobile-bar-h: 0rem;
+  }
+}
+
+/* Màn hình rất lớn: phóng nhẹ toàn bộ thang rem để nội dung lấp đầy, không để khoảng trống thừa */
+@media (min-width: 1600px) {
+  html {
+    font-size: calc(16px + (100vw - 1600px) * 0.004);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Chặn tràn ngang (vd. phần tử data-reveal="left/right" đang dịch ra ngoài trước khi hiện)
+   – dùng clip thay vì hidden để không tạo vùng cuộn mới, không làm hỏng position: sticky */
+html,
+body {
+  overflow-x: clip;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+/* Chống rớt 1 chữ xuống dòng cuối (rule R5) — đi kèm helper noOrphan() */
+p,
+li,
+dd,
+blockquote,
+figcaption,
+label {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-cloud-50);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  /* Inclusive Design: viền focus 3px, luôn nhìn thấy */
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Micro-interaction: co nhẹ khi nhấn (100ms) — phản hồi xúc giác cho nút / chip */
+.press {
+  transition-property: transform, background-color, border-color, color, box-shadow, opacity;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.press:active {
+  transform: scale(0.97);
+  transition-duration: 100ms;
+}
+
+/* Khung nội dung chung: giãn theo màn hình, nền section luôn full chiều ngang */
+.container-site {
+  width: 100%;
+  max-width: 105rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+/* Padding dọc section nội suy mượt từ mobile (375px) → desktop (1280px).
+   Đặt --py-m / --py-d (đơn vị px, không ghi "px") theo bảng REQUIREMENTS 7.3. */
+.section-y {
+  padding-block: clamp(
+    calc(var(--py-m) * 0.0625rem),
+    calc(var(--py-m) * 0.0625rem + (var(--py-d) - var(--py-m)) * (100vw - 375px) / 905),
+    calc(var(--py-d) * 0.0625rem)
+  );
+  scroll-margin-top: var(--header-h);
+}
+
+/* Tiêu đề section → nội dung: 28–32px mobile, 40–48px desktop */
+.section-head {
+  margin-bottom: clamp(1.75rem, 1.4rem + 1.6vw, 2.875rem);
+}
+
+.font-display {
+  font-family: var(--font-heading), 'Times New Roman', serif;
+  /* Cormorant mặc định dùng số kiểu cổ (1 giống chữ I) → ép số thẳng hàng */
+  font-variant-numeric: lining-nums;
+}
+
+/* Ẩn thanh cuộn ngang của thanh lọc catalog trên mobile */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(255, 253, 249, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* animation */
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Lúc ẩn đi thì chạy nhanh, tránh cảm giác nặng nề khi cuộn ngược */
+[data-reveal]:not(.is-revealed) {
+  transition-duration: 0.35s;
+}
+
+[data-reveal='left'] {
+  transform: translateX(-20px);
+}
+
+[data-reveal='right'] {
+  transform: translateX(20px);
+}
+
+[data-reveal='up'] {
+  transform: translateY(16px);
+}
+
+[data-reveal='flip'] {
+  transform: perspective(900px) rotateX(-32deg) translateY(28px);
+  transform-origin: top center;
+}
+
+[data-reveal='grow-x'] {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+[data-reveal='grow-c'] {
+  transform: scaleX(0);
+  transform-origin: center;
+}
+
+/* Mờ nét + nhích nhẹ lên: dịu hơn blur đứng yên */
+[data-reveal='blur'] {
+  transform: translateY(18px);
+  filter: blur(8px);
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1s ease;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Ảnh lớn: hơi phóng rồi lắng về đúng cỡ khi khối hiện */
+[data-reveal] .reveal-zoom {
+  transform: scale(1.05);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-revealed .reveal-zoom {
+  transform: scale(1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Ảnh lớn trong popup bộ sưu tập hiện dần khi chuyển ảnh */
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lightbox-fade {
+  animation: lightbox-fade 0.3s ease-out;
+}
+
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  [data-reveal] .reveal-zoom {
+    transform: none;
+    transition: none;
+  }
+
+  .lightbox-fade {
+    animation: none;
+  }
+
+  .press:active {
+    transform: none;
+  }
+}
