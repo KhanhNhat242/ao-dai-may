@@ -1,0 +1,9 @@
+/* ShinyText (React Bits, bản rút gọn): vệt sáng chạy ngang qua chữ bằng background-clip: text. */
+.shiny-text {
+  position: relative;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

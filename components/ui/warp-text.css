@@ -1,0 +1,21 @@
+/* WarpText (React Bits, bản chuyển đổi): chữ thật nằm bên dưới, canvas WebGL phủ lên vẽ lại đúng vị trí từng chữ. */
+.warp-text {
+  position: relative;
+  display: block;
+}
+
+.warp-text__source {
+  display: block;
+  transition: opacity 0.7s ease-out;
+}
+
+/* Canvas đã vẽ xong → ẩn chữ thật bằng opacity (trình đọc màn hình và SEO vẫn đọc được) */
+.warp-text[data-ready] > .warp-text__source {
+  opacity: 0;
+}
+
+.warp-text > canvas {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}

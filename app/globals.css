@@ -256,6 +256,19 @@ h4 {
   transition-delay: var(--reveal-delay, 0ms);
 }
 
+/* Rê chuột vào khung ảnh → ảnh bên trong phóng nhẹ, khung (bo góc, overflow-hidden) đứng yên.
+   Ngoại lệ có chủ ý của 7.5 cho Combo, Tết, Ảnh khách (REQUIREMENTS v1.16).
+   Dùng thuộc tính `scale` (tách khỏi `transform`) để không đè .reveal-zoom. Chỉ máy có chuột. */
+.hover-zoom img {
+  transition: scale 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-zoom:hover img {
+    scale: 1.04;
+  }
+}
+
 /* Hero (REQUIREMENTS 7.3 — v1.12): ảnh toàn thân dịch nhẹ theo con trỏ, khung bên ngoài đứng yên.
    --hero-px / --hero-py (-1..1) do HeroPointerParallax ghi; phóng 1.06 để mép ảnh không lộ khi dịch. */
 .hero-follow {
@@ -329,6 +342,12 @@ h4 {
 
   [data-reveal] .reveal-zoom {
     transform: none;
+    transition: none;
+  }
+
+  .hover-zoom img,
+  .hover-zoom:hover img {
+    scale: none;
     transition: none;
   }
 

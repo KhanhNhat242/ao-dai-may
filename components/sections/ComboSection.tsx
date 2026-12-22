@@ -33,7 +33,7 @@ export function ComboSection() {
 
         {/* Ảnh toàn thân: mobile ô 3:4, desktop đứng trên sàn */}
         <div data-reveal="left" className="cb-left relative z-10 lg:min-h-[40rem]">
-          <div className="relative aspect-[3/4] overflow-hidden rounded-[1.1rem] shadow-soft lg:absolute lg:bottom-[clamp(2.5rem,4vw,4.5rem)] lg:left-1/2 lg:aspect-[2/3] lg:h-[82%] lg:max-w-[86%] lg:-translate-x-1/2 lg:rounded-[1.4rem]">
+          <div className="hover-zoom relative aspect-[3/4] overflow-hidden rounded-[1.1rem] shadow-soft lg:absolute lg:bottom-[clamp(2.5rem,4vw,4.5rem)] lg:left-1/2 lg:aspect-[2/3] lg:h-[82%] lg:max-w-[86%] lg:-translate-x-1/2 lg:rounded-[1.4rem]">
             <Image
               src={brideSeated}
               alt="Cô dâu mặc áo cưới Việt phục đỏ ngồi cầm quạt"
@@ -47,7 +47,7 @@ export function ComboSection() {
 
         {/* Ảnh cận cảnh: desktop phủ hết chiều cao, tràn mép phải */}
         <div data-reveal="up" style={revealDelay(120)} className="cb-right relative z-10">
-          <div className="relative aspect-[3/4] overflow-hidden rounded-[1.1rem] lg:absolute lg:inset-0 lg:aspect-auto lg:rounded-none">
+          <div className="hover-zoom relative aspect-[3/4] overflow-hidden rounded-[1.1rem] lg:absolute lg:inset-0 lg:aspect-auto lg:rounded-none">
             <Image
               src={brideClose}
               alt="Cận cảnh cô dâu mặc áo cưới Việt phục đỏ trước cửa gỗ chạm"

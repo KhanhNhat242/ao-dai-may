@@ -9,6 +9,8 @@ import { noOrphan } from '@/lib/typography'
 
 import { HeroPointerParallax } from '../HeroPointerParallax'
 import { CalendarIcon } from '../icons'
+import { ShinyText } from '../ui/shiny-text'
+import { WarpText } from '../ui/warp-text'
 
 // "áo dài" luôn đi liền một dòng (NBSP), không tách "áo / dài"
 const TITLE = 'Hàng ngàn bộ áo\u00A0dài & Việt phục'
@@ -102,10 +104,13 @@ export function HeroSection() {
               style={revealDelay(90)}
               className="font-display text-[clamp(2.4rem,1.6rem+3.2vw,3.4rem)] leading-[1.02] font-semibold tracking-[-0.01em] text-ink [@media(max-height:700px)]:text-[2.3rem] lg:text-[clamp(2.5rem,0.9rem+2.7vw,4.1rem)] lg:leading-[1.1] lg:tracking-[0.01em] lg:uppercase lg:[@media(max-height:780px)]:text-[clamp(2.2rem,0.8rem+2.3vw,3.3rem)]"
             >
-              {noOrphan(TITLE)}
-              <span className="mt-1 block font-medium tracking-normal text-primary normal-case italic lg:mt-0 lg:pl-[14%] lg:text-[1.15em]">
-                {noOrphan('đủ size S–5XL')}
-              </span>
+              {/* Chữ cong theo con trỏ (WebGL, REQUIREMENTS 7.3 — v1.15); chữ thật vẫn nằm trong h1 */}
+              <WarpText chromatic={0.35}>
+                {noOrphan(TITLE)}
+                <span className="mt-1 block font-medium tracking-normal text-primary normal-case italic lg:mt-0 lg:pl-[14%] lg:text-[1.15em]">
+                  {noOrphan('đủ size S–5XL')}
+                </span>
+              </WarpText>
             </h1>
 
             <p
@@ -113,7 +118,9 @@ export function HeroSection() {
               style={revealDelay(180)}
               className="mt-5 max-w-[34rem] text-[1rem] leading-relaxed text-ink/80 [@media(max-height:700px)]:mt-3 sm:text-[1.08rem] lg:mt-6 lg:max-w-[30rem] lg:text-[1.05rem]"
             >
-              {noOrphan(LEAD)}
+              {/* Vệt sáng màu primary chạy qua lời dẫn (REQUIREMENTS 7.3 — v1.15) */}
+              {/* Chạy chậm, nghỉ giữa các lượt để nhẹ nhàng, không gây rối mắt */}
+              <ShinyText speed={5} delay={2.5}>{noOrphan(LEAD)}</ShinyText>
             </p>
 
             <div data-reveal="up" style={revealDelay(270)} className="mt-7 grid grid-cols-[1.1fr_1fr] gap-3 sm:flex sm:flex-wrap sm:items-center lg:mt-6 lg:gap-x-5">

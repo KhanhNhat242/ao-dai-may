@@ -105,7 +105,7 @@ export function CustomersSection() {
                 key={photo.alt}
                 data-reveal="up"
                 style={revealDelay((i % 3) * 70)}
-                className={`relative mb-3 break-inside-avoid overflow-hidden rounded-[1.1rem] bg-mist sm:mb-4 lg:mb-0 lg:aspect-auto lg:rounded-[1.25rem] ${shape} ${slot}`}
+                className={`hover-zoom relative mb-3 break-inside-avoid overflow-hidden rounded-[1.1rem] bg-mist sm:mb-4 lg:mb-0 lg:aspect-auto lg:rounded-[1.25rem] ${shape} ${slot}`}
               >
                 <Image
                   src={photo.src}

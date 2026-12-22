@@ -134,7 +134,7 @@ export function TetSection() {
                 key={model.alt}
                 data-reveal="up"
                 style={revealDelay(model.delay)}
-                className={`relative overflow-hidden rounded-t-[999px] ${model.width} ${model.height}`}
+                className={`hover-zoom relative overflow-hidden rounded-t-[999px] ${model.width} ${model.height}`}
               >
                 <Image
                   src={model.src}
